@@ -1,0 +1,18 @@
+### Public (no auth)
+GET http://localhost:8080/api/public/hello
+
+### Login (Basic)
+POST http://localhost:8080/api/auth/login
+Authorization: Basic dXNlcjE6dXNlcjEyMw==
+
+### USER endpoint (Basic)
+GET http://localhost:8080/api/user/profile
+Authorization: Basic dXNlcjE6dXNlcjEyMw==
+
+### ADMIN endpoint as USER (should be 403)
+GET http://localhost:8080/api/admin/dashboard
+Authorization: Basic dXNlcjE6dXNlcjEyMw==
+
+### ADMIN endpoint as ADMIN
+GET http://localhost:8080/api/admin/dashboard
+Authorization: Basic YWRtaW4xOmFkbWluMTIz
